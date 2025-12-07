@@ -1,0 +1,143 @@
+/* Reset & Base */
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+body { line-height:1.6; color:#fff; background:#0e0e0e; scroll-behavior:smooth; }
+
+/* Navbar */
+.navbar {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:20px 50px; position:fixed; width:100%; background:rgba(0,0,0,0.6);
+    z-index:100; backdrop-filter:blur(10px);
+}
+.navbar .logo { font-size:1.8rem; font-weight:700; color:#fff; }
+.navbar ul { display:flex; list-style:none; }
+.navbar ul li { margin:0 20px; }
+.navbar ul li a { color:#fff; text-decoration:none; font-weight:500; transition:0.3s; }
+.navbar ul li a:hover { color:#ff512f; }
+
+/* Buttons */
+.btn {
+    display:inline-block; padding:14px 35px;
+    border-radius:50px; text-decoration:none; font-weight:600;
+    background:linear-gradient(135deg,#6a11cb,#2575fc);
+    transition:0.5s; position:relative; overflow:hidden;
+}
+.animated-gradient {
+    background: linear-gradient(270deg, #6a11cb, #2575fc, #ff512f);
+    background-size: 600% 600%;
+    animation: gradientAnimation 8s ease infinite;
+}
+@keyframes gradientAnimation {
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+.btn:hover { transform:scale(1.05); box-shadow:0 10px 25px rgba(0,0,0,0.3); }
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(to right,#ff512f,#dd2476);
+    height:100vh; display:flex; justify-content:center; align-items:center; text-align:center;
+}
+.hero h1 { font-size:3rem; margin-bottom:20px; }
+.hero p { font-size:1.2rem; margin-bottom:20px; }
+
+/* Sections */
+.section { padding:80px 20px; text-align:center; }
+.section h2 { font-size:2.5rem; margin-bottom:50px; }
+
+/* Gradient Background Sections */
+.gradient-bg {
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: #fff; border-radius: 25px; margin:20px; padding:60px 20px;
+}
+
+/* Glassmorphism Cards */
+.services-container, .pricing-container, .testimonials-container { display:flex; flex-wrap:wrap; justify-content:center; gap:40px; }
+.service-card, .pricing-card, .testimonial-card { width:300px; text-align:center; padding:20px; border-radius:20px;
+    transition:0.4s; background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border:1px solid rgba(255,255,255,0.2); }
+.service-card img, .pricing-card img { width:100%; border-radius:15px; margin-bottom:20px; }
+.service-card:hover, .pricing-card:hover, .testimonial-card:hover { transform: translateY(-15px); }
+
+/* Portfolio */
+.portfolio-container { display:flex; flex-wrap:wrap; justify-content:center; gap:20px; }
+.portfolio-container img { width:400px; border-radius:20px; transition:0.4s; }
+.portfolio-container img:hover { transform: scale(1.08); box-shadow:0 10px 30px rgba(0,0,0,0.5); }
+
+/* Contact */
+#contact form { display:flex; flex-direction:column; align-items:center; gap:20px; margin-bottom:30px; }
+#contact input, #contact textarea { width:300px; padding:12px; border-radius:10px; border:none; outline:none; }
+.social-icons a { font-size:30px; margin:0 15px; color:#fff; transition:0.3s; }
+.social-icons a:hover { color:#ff512f; }
+
+/* Footer */
+footer { background:#111; color:white; text-align:center; padding:20px 0; }
+
+/* Scroll Animations */
+.fade-in { opacity:0; transform:translateY(20px); transition:all 1s ease-out; }
+.slide-in-left { opacity:0; transform:translateX(-50px); transition:all 1s ease-out; }
+.slide-in-right { opacity:0; transform:translateX(50px); transition:all 1s ease-out; }
+.slide-in-up { opacity:0; transform:translateY(50px); transition:all 1s ease-out; }
+
+/* Responsive */
+@media (max-width: 992px) {
+    .services-container, .portfolio-container, .pricing-container, .testimonials-container { flex-direction:column; align-items:center; }
+    .portfolio-container img, .service-card, .pricing-card, .testimonial-card { width:90%; }
+}
+/* --------------------
+   Premium Mobile Responsive CSS
+----------------------*/
+
+/* Extra Small Phones (320px - iPhone SE) */
+@media only screen and (max-width: 320px) {
+    .hero h1 { font-size: 1.7rem; line-height: 1.3; }
+    .hero p { font-size: 0.95rem; line-height: 1.4; }
+    .btn { padding: 10px 22px; font-size: 0.9rem; border-radius: 40px; }
+    .services-container, .portfolio-container, .pricing-container, .testimonials-container {
+        flex-direction: column; gap: 18px; align-items: center;
+    }
+    .service-card, .pricing-card, .testimonial-card, .portfolio-container img {
+        width: 95%; margin: 0 auto;
+    }
+}
+
+/* Small Phones (360px - Android small) */
+@media only screen and (max-width: 360px) {
+    .hero h1 { font-size: 1.9rem; line-height: 1.35; }
+    .hero p { font-size: 1rem; line-height: 1.45; }
+    .btn { padding: 11px 25px; font-size: 0.95rem; }
+}
+
+/* Medium Phones (375px - iPhone 12/13) */
+@media only screen and (max-width: 375px) {
+    .hero h1 { font-size: 2rem; line-height: 1.4; }
+    .hero p { font-size: 1.05rem; line-height: 1.5; }
+    .btn { padding: 12px 28px; font-size: 1rem; }
+}
+
+/* Large Phones (414px - iPhone Plus / Large Android) */
+@media only screen and (max-width: 414px) {
+    .hero h1 { font-size: 2.2rem; line-height: 1.45; }
+    .hero p { font-size: 1.1rem; line-height: 1.55; }
+    .btn { padding: 13px 30px; font-size: 1.05rem; }
+}
+
+/* Tablets (768px - 992px) */
+@media only screen and (max-width: 992px) {
+    .services-container, .portfolio-container, .pricing-container, .testimonials-container {
+        flex-direction: column; align-items: center; gap: 25px;
+    }
+    .service-card, .pricing-card, .testimonial-card, .portfolio-container img {
+        width: 80%; margin: 0 auto;
+    }
+}
+
+/* Touch-friendly buttons */
+.btn {
+    touch-action: manipulation; /* prevents accidental zoom on iOS */
+    -webkit-tap-highlight-color: transparent; /* removes tap highlight */
+}
+
+/* Smooth scaling for images */
+img {
+    max-width: 100%; height: auto; display: block;
+}
